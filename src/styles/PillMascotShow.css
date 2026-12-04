@@ -1,0 +1,287 @@
+.pill-show {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  user-select: none;
+  line-height: 0;
+}
+
+.pill-show__svg {
+  width: min(78vw, 320px);
+  height: auto;
+  display: block;
+  overflow: visible;
+  max-width: 100%;
+}
+
+.splash-screen .pill-show__svg {
+  width: min(82vw, 340px);
+  overflow: visible;
+}
+
+.login-hero__mascot .pill-show__svg {
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  .splash-screen .pill-show__svg {
+    width: min(76vw, 270px);
+  }
+}
+
+/* ---------- base ---------- */
+.pill-show #m {
+  animation: pill-breathe 2.2s ease-in-out infinite;
+  transform-origin: 240px 540px;
+}
+
+@keyframes pill-breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.02, 0.98);
+  }
+}
+
+.pill-show #sh {
+  transform-origin: 236px 590px;
+}
+
+.pill-show #cap {
+  transition: transform 0.5s cubic-bezier(0.3, 1.7, 0.5, 1);
+  transform-origin: 118px 250px;
+}
+
+.pill-show .arm-r {
+  transform-origin: 358px 302px;
+  transition: transform 0.3s;
+}
+
+.pill-show .arm-l {
+  transform-origin: 118px 340px;
+  transition: transform 0.3s;
+}
+
+.pill-show .eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pill-blink 3.4s infinite;
+}
+
+@keyframes pill-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+.pill-show .smile {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pill-show .blush {
+  animation: pill-glow 1.4s ease-in-out infinite;
+}
+
+@keyframes pill-glow {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.pill-show .spark,
+.pill-show .juggle,
+.pill-show .pop-capsules {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pill-show .pop-cap {
+  opacity: 0;
+}
+
+/* ---------- ACT 1: wave ---------- */
+.pill-show .act-wave .arm-r {
+  animation: pill-wave 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes pill-wave {
+  from {
+    transform: rotate(-22deg);
+  }
+  to {
+    transform: rotate(18deg);
+  }
+}
+
+.pill-show .act-wave .smile {
+  transform: scale(1.2, 1.25);
+}
+
+/* ---------- ACT 2: cap opens + sparkles/capsules out ---------- */
+.pill-show .act-open #cap {
+  transform: rotate(-34deg) translate(-4px, -8px);
+}
+
+.pill-show .act-open .eye {
+  transform: scale(1.2);
+}
+
+.pill-show .act-open #m {
+  animation: pill-shake 0.12s linear infinite;
+}
+
+@keyframes pill-shake {
+  0%,
+  100% {
+    transform: translateX(-1px);
+  }
+  50% {
+    transform: translateX(1px);
+  }
+}
+
+.pill-show .act-open .spark {
+  opacity: 1;
+  animation: pill-fly 1.3s ease-out infinite;
+}
+
+.pill-show .act-open .pop-capsules {
+  opacity: 1;
+}
+
+.pill-show .act-open .pop-cap {
+  animation: pill-pop-out 1.45s ease-out infinite;
+}
+
+@keyframes pill-fly {
+  0% {
+    transform: translate(0, 0) scale(0) rotate(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+    transform: translate(calc(var(--dx) * 0.2), calc(var(--dy) * 0.2)) scale(1.1)
+      rotate(40deg);
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(0.3) rotate(240deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pill-pop-out {
+  0% {
+    transform: translate(0, 10px) scale(0.2) rotate(0deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+    transform: translate(calc(var(--dx) * 0.25), calc(var(--dy) * 0.25)) scale(1)
+      rotate(25deg);
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(0.85) rotate(140deg);
+    opacity: 0;
+  }
+}
+
+/* ---------- ACT 3: capsules juggling out ---------- */
+.pill-show .act-juggle .juggle {
+  opacity: 1;
+  transition: opacity 0.3s;
+}
+
+.pill-show .act-juggle .arm-r {
+  animation: pill-ja 0.5s ease-in-out infinite alternate;
+}
+
+.pill-show .act-juggle .arm-l {
+  animation: pill-jb 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes pill-ja {
+  from {
+    transform: rotate(-30deg);
+  }
+  to {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes pill-jb {
+  from {
+    transform: rotate(30deg);
+  }
+  to {
+    transform: rotate(8deg);
+  }
+}
+
+.pill-show .jx {
+  animation: pill-jx 1s linear infinite alternate;
+  animation-delay: var(--d);
+}
+
+.pill-show .jy {
+  animation: pill-jy 1s infinite;
+  animation-delay: var(--d);
+}
+
+.pill-show .jr {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pill-jr 0.7s linear infinite;
+}
+
+@keyframes pill-jx {
+  from {
+    transform: translateX(-105px);
+  }
+  to {
+    transform: translateX(105px);
+  }
+}
+
+@keyframes pill-jy {
+  0% {
+    transform: translateY(60px);
+    animation-timing-function: ease-out;
+  }
+  50% {
+    transform: translateY(-95px);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translateY(60px);
+  }
+}
+
+@keyframes pill-jr {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill-show * {
+    animation: none !important;
+  }
+
+  .pill-show .act-open #cap {
+    transform: none;
+  }
+}
